@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📊 Дневник Трейдера</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1a1a2e">
+</head>
+<body>
+    <div class="container">
+        <!-- Шапка -->
+        <header class="header">
+            <h1><i class="fas fa-chart-line"></i> Дневник Трейдера</h1>
+            <div class="balance">
+                <div class="balance-item profit">
+                    <i class="fas fa-arrow-up"></i>
+                    <span id="totalProfit">0 ₽</span>
+                </div>
+                <div class="balance-item loss">
+                    <i class="fas fa-arrow-down"></i>
+                    <span id="totalLoss">0 ₽</span>
+                </div>
+                <div class="balance-item total">
+                    <i class="fas fa-wallet"></i>
+                    <span id="totalBalance">0 ₽</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Основной контент -->
+        <main class="main-content">
+            <!-- Левая колонка - Добавление сделки -->
+            <section class="trade-form">
+                <h2><i class="fas fa-plus-circle"></i> Новая сделка</h2>
+                <form id="tradeForm">
+                    <div class="form-group">
+                        <label for="date"><i class="far fa-calendar"></i> Дата сделки</label>
+                        <input type="date" id="date" required value="2024-01-15">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="type"><i class="fas fa-exchange-alt"></i> Тип сделки</label>
+                        <select id="type" required>
+                            <option value="buy">Покупка (Long)</option>
+                            <option value="sell">Продажа (Short)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="asset"><i class="fas fa-coins"></i> Актив</label>
+                        <input type="text" id="asset" placeholder="AAPL, BTC, EURUSD..." required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="strategy"><i class="fas fa-chess-board"></i> Стратегия</label>
+                        <select id="strategy" required>
+                            <option value="gaps">Гэпы</option>
+                            <option value="breakout">Пробой</option>
+                            <option value="pullback">Откат</option>
+                            <option value="trend">Тренд</option>
+                            <option value="scalping">Скальпинг</option>
+                            <option value="swing">Свинг</option>
+                            <option value="other">Другая</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="entry"><i class="fas fa-sign-in-alt"></i> Цена входа</label>
+                        <input type="number" step="0.01" id="entry" placeholder="100.50" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="exit"><i class="fas fa-sign-out-alt"></i> Цена выхода</label>
+                        <input type="number" step="0.01" id="exit" placeholder="105.75" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="quantity"><i class="fas fa-layer-group"></i> Количество</label>
+                        <input type="number" step="0.01" id="quantity" placeholder="10" value="1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="commission"><i class="fas fa-percentage"></i> Комиссия (%)</label>
+                        <input type="number" step="0.01" id="commission" placeholder="0.1" value="0.1">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="notes"><i class="far fa-sticky-note"></i> Заметки</label>
+                        <textarea id="notes" rows="3" placeholder="Причины входа, эмоции, уроки..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Сохранить сделку
+                    </button>
+                </form>
+            </section>
+
+            <!-- Правая колонка - Статистика и сделки -->
+            <section class="stats-trades">
+                <!-- Быстрая статистика -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon win">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="winRate">0%</h3>
+                            <p>Винрейт</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon total-trades">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalTrades">0</h3>
+                            <p>Всего сделок</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon avg-win">
+                            <i class="fas fa-arrow-up"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="avgWin">0 ₽</h3>
+                            <p>Средний выигрыш</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon avg-loss">
+                            <i class="fas fa-arrow-down"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="avgLoss">0 ₽</h3>
+                            <p>Средний проигрыш</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Фильтры и поиск -->
+                <div class="filters">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="search" placeholder="Поиск по активам или заметкам...">
+                    </div>
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="all">Все</button>
+                        <button class="filter-btn" data-filter="profit">Прибыльные</button>
+                        <button class="filter-btn" data-filter="loss">Убыточные</button>
+                        <button class="filter-btn" data-filter="gaps">Гэпы</button>
+                    </div>
+                </div>
+
+                <!-- Список сделок -->
+                <div class="trades-list">
+                    <h3><i class="fas fa-history"></i> История сделок</h3>
+                    <div class="trades-header">
+                        <span>Дата</span>
+                        <span>Актив</span>
+                        <span>Стратегия</span>
+                        <span>Результат</span>
+                        <span>Действия</span>
+                    </div>
+                    <div id="tradesContainer" class="trades-container">
+                        <!-- Сделки будут здесь -->
+                        <div class="empty-state">
+                            <i class="fas fa-clipboard-list"></i>
+                            <p>Нет сохраненных сделок</p>
+                            <p class="subtext">Добавьте первую сделку!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Детальная статистика -->
+                <div class="detailed-stats">
+                    <h3><i class="fas fa-chart-pie"></i> Детальная статистика</h3>
+                    <div class="stats-content">
+                        <div class="chart-container">
+                            <canvas id="strategyChart"></canvas>
+                        </div>
+                        <div class="stats-list">
+                            <div class="stat-item">
+                                <span>Лучшая стратегия:</span>
+                                <strong id="bestStrategy">-</strong>
+                            </div>
+                            <div class="stat-item">
+                                <span>Худшая стратегия:</span>
+                                <strong id="worstStrategy">-</strong>
+                            </div>
+                            <div class="stat-item">
+                                <span>Всего по стратегиям:</span>
+                                <div id="strategyStats"></div>
+                            </div>
+                            <div class="stat-item">
+                                <span>Profit Factor:</span>
+                                <strong id="profitFactor">0.00</strong>
+                            </div>
+                            <div class="stat-item">
+                                <span>Макс. подряд побед:</span>
+                                <strong id="maxWinStreak">0</strong>
+                            </div>
+                            <div class="stat-item">
+                                <span>Макс. подряд поражений:</span>
+                                <strong id="maxLossStreak">0</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Футер -->
+        <footer class="footer">
+            <div class="export-import">
+                <button class="btn btn-secondary" id="exportBtn">
+                    <i class="fas fa-download"></i> Экспорт данных
+                </button>
+                <button class="btn btn-secondary" id="importBtn">
+                    <i class="fas fa-upload"></i> Импорт данных
+                </button>
+                <input type="file" id="importFile" accept=".json" style="display: none;">
+                <button class="btn btn-danger" id="clearBtn">
+                    <i class="fas fa-trash"></i> Очистить все
+                </button>
+            </div>
+            <p class="copyright">
+                © 2024 Дневник Трейдера | Данные сохраняются локально
+            </p>
+        </footer>
+    </div>
+
+    <!-- Модальное окно для редактирования -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Редактировать сделку</h2>
+            <form id="editForm">
+                <input type="hidden" id="editId">
+                <!-- Поля формы будут добавлены через JS -->
+            </form>
+        </div>
+    </div>
+
+    <!-- Подключаем Chart.js для графиков -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
